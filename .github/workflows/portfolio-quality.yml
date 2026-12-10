@@ -1,0 +1,39 @@
+name: Unity project checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check editor version and package declarations
+        run: |
+          python3 - <<'PY'
+          import json
+          import re
+          from pathlib import Path
+
+          settings = Path("ProjectSettings/ProjectVersion.txt").read_text()
+          if not re.search(r"^m_EditorVersion: \d+\.\d+\.\d+[abfp]\d+$", settings, re.MULTILINE):
+              raise SystemExit("Missing or invalid Unity editor version")
+
+          manifest = json.loads(Path("Packages/manifest.json").read_text())["dependencies"]
+          locked = json.loads(Path("Packages/packages-lock.json").read_text())["dependencies"]
+          mismatches = [name for name, version in manifest.items()
+                        if locked.get(name, {}).get("version") != version
+                        or locked.get(name, {}).get("depth") != 0]
+          if mismatches:
+              raise SystemExit("Regenerate the Unity package lock for: " + ", ".join(mismatches))
+          PY
