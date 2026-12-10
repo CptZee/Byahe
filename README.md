@@ -1,6 +1,6 @@
 # Welcome to BYAHE: A Mobile Game Journey to the Historical Landmarks of Batangas
 
-[![Unity project checks](https://github.com/CptZee/Byahe/actions/workflows/portfolio-quality.yml/badge.svg?branch=main)](https://github.com/CptZee/Byahe/actions/workflows/portfolio-quality.yml)
+[![Unity project checks](https://github.com/CptZee/Byahe/actions/workflows/portfolio-quality.yml/badge.svg?branch=main)](https://github.com/CptZee/Byahe/actions/workflows/portfolio-quality.yml) [![Unity 2022.3.13f1](https://img.shields.io/badge/Unity-2022.3.13f1-555555)](ProjectSettings/ProjectVersion.txt) [![Platform mobile](https://img.shields.io/badge/Platform-mobile-007ec6)](README.md) [![Unity packages locked](https://img.shields.io/badge/Unity%20packages-locked-555555)](Packages/packages-lock.json)
 
 ![Byahe Mascot](https://i.imgur.com/VQsxnnO.png)
 ## Introduction
